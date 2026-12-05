@@ -39,6 +39,7 @@ Ejemplo: {mes: 12, año: 2026, ingreso_neto: 1800000}
 
 Historia 1 — Registrar e importar movimientos (debe poder construirse y probarse sola):
 - [x] T1 (datos) models/datos.py: crea tablas movimientos y configuracion_mes; guarda y lista movimientos. Ayuda a cumplir CA 1.1.
+  - Corrección para Vercel: RUTA_DB usa la carpeta temporal cuando existe VERCEL. Local y PythonAnywhere no cambian.
 - [x] T2 (datos) models/datos.py: importa CSV con separador punto y coma y marca los movimientos como "por clasificar". Ayuda a cumplir CA 1.3.
 - [x] T3 (backend) models/reglas.py: valida movimiento (campos no vacíos, fecha no futura, monto no negativo). Ayuda a cumplir CA 1.2.
 - [x] T4 (backend) app.py, controllers/movimientos.py: crea app Flask, registra rutas GET/POST /movimientos (formulario, guardar, lista) e importar CSV. Ayuda a cumplir CA 1.1, 1.2, 1.3.

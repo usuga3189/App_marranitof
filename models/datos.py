@@ -5,12 +5,18 @@
 import os
 import csv
 import sqlite3
+import tempfile
 
-# Ruta de la base de datos (siempre en la carpeta raíz del proyecto)
-RUTA_DB = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "datos.db",
-)
+# Ruta de la base de datos.
+# En Vercel la carpeta del proyecto es de solo lectura: la base va a la carpeta temporal.
+# En otros casos (local, PythonAnywhere) va en la carpeta raíz del proyecto.
+if "VERCEL" in os.environ:
+    RUTA_DB = os.path.join(tempfile.gettempdir(), "datos.db")
+else:
+    RUTA_DB = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "datos.db",
+    )
 
 
 def _conectar():
