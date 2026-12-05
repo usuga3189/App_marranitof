@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Movimientos · Finanzas Personales{% endblock %}
+
+{% block content %}
+<section class="encabezado">
+  <h1>Movimientos de {{ mes_nombre }} {{ anio }}</h1>
+  <p class="sub">Registra ingresos y gastos a mano, importa tu extracto bancario y revisa la lista del mes.</p>
+  <div class="acciones">
+    <a href="{{ url_for('resumen.resumen') }}" class="btn btn-secundario">Ir al resumen</a>
+  </div>
+</section>
+
+{% if errores %}
+  <div class="alerta error">
+    <ul>
+      {% for e in errores %}
+        <li>{{ e }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% if import_ok %}
+  <div class="alerta exito">
+    Importaci&oacute;n exitosa: {{ import_n }} movimiento(s) importado(s) y marcado(s) como "por clasificar".
+  </div>
+{% endif %}
+
+{% if import_error %}
+  <div class="alerta error">
+    No se pudo importar el archivo. Revisa que sea un CSV con separador punto y coma (;) y columnas fecha, descripcion, valor y saldo.
+  </div>
+{% endif %}
+
+<!-- Formulario de movimiento nuevo -->
+<div class="tarjeta">
+  <h2>Nuevo movimiento</h2>
+  <form method="post" action="/movimientos" class="formulario">
+    <div class="campo">
+      <label for="fecha">Fecha</label>
+      <input
+        type="date"
+        id="fecha"
+        name="fecha"
+        value="{{ movimiento.fecha if movimiento else hoy }}"
+        required
+      >
+    </div>
+    <div class="campo">
+      <label for="descripcion">Descripci&oacute;n</label>
+      <input
+        type="text"
+        id="descripcion"
+        name="descripcion"
+        value="{{ movimiento.descripcion if movimiento else '' }}"
+        placeholder="Ej. Supermercado"
+        required
+      >
+    </div>
+    <div class="campo">
+      <label for="valor">Valor (COP)</label>
+      <input
+        type="number"
+        id="valor"
+        name="valor"
+        min="0"
+        value="{{ movimiento.valor if movimiento else '' }}"
+        placeholder="0"
+        required
+      >
+    </div>
+    <div class="campo">
+      <label for="categor&iacute;a">Categor&iacute;a</label>
+      <select id="categoria" name="categoria" required>
+        <option value="">Selecciona una categor&iacute;a</option>
+        {% for c in categorias %}
+          <option value="{{ c[0] }}" {% if movimiento and movimiento.categoria == c[0] %}selected{% endif %}>{{ c[1] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="campo">
+      <label for="tipo">Tipo</label>
+      <select id="tipo" name="tipo" required>
+        {% for t in tipos %}
+          <option value="{{ t[0] }}" {% if movimiento and movimiento.tipo == t[0] %}selected{% endif %}>{{ t[1] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar movimiento</button>
+  </form>
+</div>
+
+<!-- Importador de extracto bancario -->
+<div class="tarjeta">
+  <h2>Importar extracto bancario (CSV)</h2>
+  <p class="nota">Formato: separador punto y coma (;) con columnas fecha, descripcion, valor y saldo. Los movimientos importados quedan marcados como "por clasificar".</p>
+  <form method="post" action="/movimientos/importar" enctype="multipart/form-data" class="formulario-importar">
+    <div class="campo">
+      <label for="archivo">Seleccionar archivo CSV</label>
+      <input type="file" id="archivo" name="archivo" accept=".csv" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Importar CSV</button>
+  </form>
+</div>
+
+<!-- Lista de movimientos del mes -->
+<div class="tarjeta">
+  <h2>Movimientos de {{ mes_nombre }} {{ anio }}</h2>
+  {% if movimientos %}
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripci&oacute;n</th>
+            <th>Valor</th>
+            <th>Categor&iacute;a</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in movimientos %}
+          <tr>
+            <td>{{ m.fecha }}</td>
+            <td>{{ m.descripcion }}</td>
+            <td class="valor">{{ m.valor }}</td>
+            <td class="categoria badge">{{ m.categoria }}</td>
+            <td class="tipo badge">{{ m.tipo }}</td>
+            <td class="estado badge">{{ m.estado_clasificacion }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vacio">No hay movimientos registrados en este mes.</p>
+  {% endif %}
+</div>
+
+<!-- Movimientos por clasificar -->
+{% if por_clasificar %}
+<div class="tarjeta">
+  <h2>Por clasificar</h2>
+  <p class="sub">Estos movimientos vienen del extracto y a&uacute;n no tienen categor&iacute;a.</p>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Descripci&oacute;n</th>
+          <th>Valor</th>
+          <th>Tipo</th>
+          <th>Estado</th>
+          <th>Aci&oacute;n</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in por_clasificar %}
+        <tr>
+          <td>{{ m.fecha }}</td>
+          <td>{{ m.descripcion }}</td>
+          <td class="valor">{{ m.valor }}</td>
+          <td class="tipo badge">{{ m.tipo }}</td>
+          <td class="estado badge">{{ m.estado_clasificacion }}</td>
+          <td>
+            <a href="/movimientos/clasificar/{{ m.id }}" class="btn btn-sm btn-primary">Clasificar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

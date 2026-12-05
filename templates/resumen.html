@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Resumen · Finanzas Personales{% endblock %}
+
+{% block content %}
+<section class="encabezado">
+  <h1>Resumen de {{ mes_nombre }} {{ anio }}</h1>
+  <p class="sub">Regla 50/30/20 frente a tu ingreso neto del mes.</p>
+  <div class="acciones">
+    <a href="{{ url_for('movimientos.movimientos') }}" class="btn btn-primary">Registrar movimientos</a>
+  </div>
+</section>
+
+{% if resumen.sin_ingreso %}
+  <div class="alerta error">
+    Aún no has ingresado tu ingreso neto del mes.
+  </div>
+{% endif %}
+
+<!-- Ingreso neto -->
+<div class="tarjeta cifra-principal">
+  <p class="etiqueta">Ingreso neto del mes</p>
+  {% if resumen.sin_ingreso %}
+    <p class="cifra">Sin dato</p>
+  {% else %}
+    <p class="cifra">{{ resumen.ingreso_neto_texto }}</p>
+  {% endif %}
+</div>
+
+<!-- Formulario: ingreso neto del mes -->
+<div class="tarjeta">
+  <h2>Ingresar ingreso neto</h2>
+  {% if error_ingreso %}
+    <div class="alerta error">
+      {{ error_ingreso }}
+    </div>
+  {% endif %}
+  <form method="post" action="{{ url_for('resumen.guardar_ingreso_neto') }}" class="formulario">
+    <div class="campo">
+      <label for="ingreso_neto">Ingreso neto del mes (COP)</label>
+      <input
+        type="number"
+        id="ingreso_neto"
+        name="ingreso_neto"
+        step="1"
+        inputmode="numeric"
+        value=""
+        placeholder="0"
+      >
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar ingreso neto</button>
+  </form>
+</div>
+
+{% if resumen.sin_movimientos %}
+  <div class="tarjeta">
+    <p class="vacio">Aún no hay movimientos este mes.</p>
+  </div>
+{% endif %}
+
+<!-- Tarjetas de indicador: esenciales, disfrute y ahorro -->
+<div class="indicadores">
+  {% for ind in resumen.indicadores %}
+  <div class="tarjeta indicador">
+    <div class="indicador-cabecera">
+      <h2>{{ ind.nombre }}</h2>
+      <span class="semaforo semaforo-{{ ind.semaforo }}">{{ ind.estado_texto }}</span>
+    </div>
+    <p class="cifra">{{ ind.porcentaje_texto or "—" }}</p>
+    <p class="etiqueta">{{ ind.monto_texto or "—" }} · {{ ind.limite_texto }}</p>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

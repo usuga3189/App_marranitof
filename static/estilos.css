@@ -1,0 +1,424 @@
+/* ============================================================
+   Kit de diseño - App de finanzas personales
+   Colores, componentes y adaptabilidad según DISEÑO.md
+   ============================================================ */
+
+/* Reset base */
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f5f7fa;
+  color: #1f2937;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-size: 16px;
+}
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.navbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 56px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #111827;
+}
+.nav-link {
+  color: #374151;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.nav-link:hover {
+  background: #f5f7fa;
+  text-decoration: none;
+}
+
+/* Container */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Encabezado de sección */
+.encabezado {
+  margin-bottom: 20px;
+}
+.encabezado h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  color: #111827;
+}
+.sub {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Tarjetas */
+.tarjeta {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.tarjeta h2 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  color: #111827;
+}
+
+/* Formulario */
+.formulario {
+  display: grid;
+  gap: 12px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+.campo input,
+.campo select {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #ffffff;
+  width: 100%;
+}
+.campo input:focus,
+.campo select:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563eb;
+}
+.campo input[type="number"] {
+  width: auto;
+  max-width: 160px;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  text-decoration: none;
+}
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+/* Importador */
+.formulario-importar {
+  display: grid;
+  gap: 10px;
+}
+.nota {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* Alertas */
+.alerta {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+.alerta.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+.alerta.exito {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+.alerta ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.alerta li {
+  margin-bottom: 4px;
+}
+
+/* Tabla */
+.tabla-wrapper {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+thead th {
+  background: #f5f7fa;
+  border-bottom: 2px solid #e5e7eb;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+tbody td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+tbody tr:hover {
+  background: #f3f4f6;
+}
+.valor {
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+}
+.categoria,
+.tipo,
+.estado {
+  text-transform: capitalize;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge.categoria { background: #e0e7ff; color: #1e3a8a; }
+.badge.tipo { background: #f3f4f6; color: #374151; }
+.badge.estado.por_clasificar,
+.badge.estado.por-clasificar { background: #fef3c7; color: #92400e; }
+.badge.estado.clasificado { background: #d1fae5; color: #065f46; }
+
+/* Estado vacío */
+.vacio {
+  margin: 0;
+  color: #6b7280;
+  padding: 24px 0;
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid #e5e7eb;
+  padding: 16px;
+  color: #6b7280;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ============================================================
+   Adaptabilidad para celular (<= 600 px)
+   ============================================================ */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px 12px 40px;
+  }
+  .navbar-inner {
+    padding: 0 12px;
+    gap: 14px;
+    height: 48px;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  .tarjeta {
+    padding: 16px;
+  }
+  .formulario,
+  .formulario-importar {
+    gap: 10px;
+  }
+  .campo input[type="number"] {
+    max-width: 140px;
+  }
+  thead th,
+  tbody td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  .btn-primary {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   Resumen del mes (resumen.html)
+   ============================================================ */
+.cifra-principal {
+  margin-bottom: 16px;
+}
+.etiqueta {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+.cifra {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.indicador {
+  margin-bottom: 0;
+}
+.indicador .cifra {
+  margin-top: 8px;
+}
+.indicador .etiqueta {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+.indicador-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.indicador-cabecera h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+/* Semáforos (verde, rojo, gris) */
+.semaforo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.semaforo-verde {
+  background: #f0fdf4;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+.semaforo-rojo {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+.semaforo-gris {
+  background: #f3f4f6;
+  color: #6b7280;
+  border-color: #e5e7eb;
+}
+
+@media (max-width: 600px) {
+  .indicadores {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cifra {
+    font-size: 1.75rem;
+  }
+}
+
+/* Historia v1 final (despliegue): botón secundario, acciones y detalle de movimiento */
+.btn-secundario {
+  background: #ffffff;
+  color: #2563eb;
+  border-color: #2563eb;
+}
+.btn-secundario:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #1d4ed8;
+  text-decoration: none;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+.detalle {
+  margin: 0 0 16px;
+}
+.detalle div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+.detalle dt {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+.detalle dd {
+  margin: 0;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: right;
+}
